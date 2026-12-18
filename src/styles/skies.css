@@ -1,0 +1,55 @@
+.skies { background: var(--ink); padding: 18vh 0 16vh; position: relative; overflow: hidden; }
+.skies__head { display: grid; gap: 28px; margin-bottom: 56px; }
+
+.sky { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: center; }
+.sky__left { display: grid; gap: 40px; }
+
+.sky__index { display: grid; border-bottom: 1px solid var(--line-d); }
+.sky__row {
+  width: 100%; display: flex; align-items: baseline; gap: 14px; text-align: left;
+  padding: 13px 12px 13px 16px; border-top: 1px solid var(--line-d);
+  border-left: 4px solid transparent;
+  color: var(--mute-d); font-size: 15px;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+.sky__row:hover { color: var(--paper); }
+.sky__row.is-on { color: var(--paper); border-left-color: var(--red); background: rgba(26, 24, 20, 0.03); }
+.sky__row-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--red-hi); min-width: 2ch; }
+.sky__row-name { font-weight: 600; }
+.sky__row-country { color: var(--mute-d); font-size: 14px; }
+.sky__row.is-on .sky__row-country { color: var(--mute-d); }
+
+.sky__stage { position: relative; aspect-ratio: 1.25; }
+.sky__img { position: absolute; left: 0; top: 0; width: 64%; height: 100%; border-radius: 0; z-index: 2; box-shadow: 0 0 0 1px var(--paper); animation: imgIn 0.8s var(--out); }
+@keyframes imgIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.sky__disk { position: absolute; left: 6%; top: 50%; width: 58%; aspect-ratio: 1; z-index: 1; transform: translate(0, -50%); transition: transform 1s var(--ease); }
+.sky.is-out .sky__disk { transform: translate(64%, -50%); }
+.disk { width: 100%; height: 100%; display: block; animation: spin 28s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.disk__plate { fill: var(--card); stroke: var(--paper); stroke-width: 1.4; }
+.disk__groove { fill: none; stroke: rgba(26, 24, 20, 0.2); stroke-width: 0.5; }
+.disk__ring { fill: none; stroke: var(--red); stroke-width: 0.8; stroke-dasharray: 2 5; }
+.disk__line { fill: none; stroke: var(--red); stroke-width: 0.9; }
+.disk__star { fill: var(--paper); }
+.disk__label { fill: var(--red); }
+.disk__text { font-family: var(--sans); font-weight: 600; font-size: 8.4px; letter-spacing: 1.4px; fill: #F3EDDC; }
+
+.sky__info { transition: opacity 0.35s; }
+.sky:not(.is-out) .sky__info { opacity: 0.2; }
+.sky__coords { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute-d); }
+.sky__name { margin-top: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 72px); line-height: 0.9; letter-spacing: -0.03em; }
+.sky__text { margin-top: 22px; max-width: 440px; color: var(--mute-d); }
+.sky__specs { margin-top: 30px; border-top: 1px solid var(--line-d); }
+.sky__specs div {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 13px 0; border-bottom: 1px solid var(--line-d);
+}
+.sky__specs dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--mute-d); }
+.sky__specs dd { font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 28px; text-align: right; }
+.sky__season { display: block; margin-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--mute-d); }
+
+@media (max-width: 900px) {
+  .sky { grid-template-columns: 1fr; gap: 48px; }
+  .sky__stage { aspect-ratio: 1.15; }
+}
+.disk__hole { fill: var(--ink); stroke: var(--paper); stroke-width: 1; }
